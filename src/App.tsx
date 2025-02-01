@@ -1,11 +1,14 @@
 import { useState } from "react";
 import SearchSection from "./components/SearchSection";
-import CurrentWeather from "./components/CurrentWeather";
-import HoraClima from "./components/HoraClima";
-const App = () => {
-  const [currentWeather, setCurrentWeather] = useState({});
+import CurrentWeather from "./components/CurrentWeather"; // Corrigido
 
-  //Fetches weather details based on the API URL
+import { CurrentWeatherOutput } from "./components/CurrentWeather"; // Certifique-se de importar o tipo
+
+const App = () => {
+  const [currentWeather, setCurrentWeather] =
+    useState<CurrentWeatherOutput | null>(null);
+
+  // Fetches weather details based on the API URL
   const getWeatherDetails = async (API_URL: string) => {
     try {
       const response = await fetch(API_URL);
@@ -24,22 +27,11 @@ const App = () => {
 
   return (
     <div className="container">
-      {/*Search section */}
+      {/* Search section */}
       <SearchSection getWeatherDetails={getWeatherDetails} />
-      {/*Weather section */}
+      {/* Weather section */}
       <div className="weather-section">
-        <CurrentWeather currentWeather={currentWeather} />
-
-        {/*Clima a cada hora lista */}
-        <div className="clima-hora">
-          <ul className="lista-clima">
-            <HoraClima />
-            <HoraClima />
-            <HoraClima />
-            <HoraClima />
-            <HoraClima />
-          </ul>
-        </div>
+        {currentWeather && <CurrentWeather {...currentWeather} />}
       </div>
     </div>
   );
